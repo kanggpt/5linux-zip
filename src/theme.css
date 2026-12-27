@@ -1,3 +1,6 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later
+ * Copyright (C) 2026 Hongfeng Kang
+ */
 window#main { background: #f8f6f8; color: #2b1c2c; }
 #shell label {color: #2b1c2c;}
 #shell .title { font-size: 24px; font-weight: bold; color: #54064e; }

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Hongfeng Kang
 """Validate, stream to a private directory, then publish without a replacement."""
 from pathlib import Path
 import ctypes

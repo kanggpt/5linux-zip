@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- Copyright (C) 2026 Hongfeng Kang -->
 <component type="desktop-application">
   <id>com._5linux.Zip</id>
   <name>5Linux Zip</name>

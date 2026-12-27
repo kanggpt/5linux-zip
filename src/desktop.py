@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Hongfeng Kang
 """GTK desktop for the Ubuntu-compatible build. All attachment processing is offline."""
 from pathlib import Path
 from threading import Event, Thread

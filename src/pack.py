@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Hongfeng Kang
 """Separate, verified ZIP archives. No media dependencies."""
 import os
 from pathlib import Path

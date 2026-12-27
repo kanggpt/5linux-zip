@@ -1,4 +1,6 @@
 #!/usr/bin/python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Hongfeng Kang
 """5Linux Zip for desktops with GTK 3, and a standard-library batch mode."""
 import argparse
 from pathlib import Path

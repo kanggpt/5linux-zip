@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Hongfeng Kang
 """Explicit single-ZIP encryption to a new file. No automatic extraction."""
 import hashlib
 import hmac

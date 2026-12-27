@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Hongfeng Kang
 """Local tasks shared by the two launchers. No GUI dependency."""
 import errno
 import os

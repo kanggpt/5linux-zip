@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Hongfeng Kang
 """Explicit user-driven protection dialog. The original ZIP always stays local."""
 from pathlib import Path
 import os

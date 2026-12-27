@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Hongfeng Kang
 """Local, bounded checks for accidental disclosure during ZIP creation.
 
 Only inspect regular files in a requested archive. Return relative names, categories

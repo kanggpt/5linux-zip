@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Hongfeng Kang
 """Only post messages from the worker. GUI state belongs to the main thread."""
 from dataclasses import dataclass
 from pathlib import Path

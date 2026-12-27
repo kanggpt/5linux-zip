@@ -1,3 +1,5 @@
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- Copyright (C) 2026 Hongfeng Kang -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
 <rect width="60" height="60" x="1" y="1" rx="15" fill="#FFF6F0" stroke="#F4DACE"/>
 <g transform="translate(3 4) scale(.040)"><path d="M285,452 Q735,290 1165,60 L838,443 L437,678 L820,679 L957,852 L873,1068 L703,1203 L145,1204 L275,1041 L635,1043 L738,851 L155,852 Z" fill="#FF5A00"/><path d="M155,852 L235,660 L838,443 L437,678 Z" fill="#55004D"/></g>
