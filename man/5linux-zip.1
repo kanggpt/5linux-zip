@@ -1,0 +1,164 @@
+.\" SPDX-License-Identifier: GPL-3.0-or-later
+.\" Copyright (C) 2026 Hongfeng Kang
+.TH 5LINUX-ZIP 1 "2026-12-27" "5linux-zip 0.7.0" "User Commands"
+.SH NAME
+5linux-zip \- create and extract ZIP files in batches, offline
+.SH SYNOPSIS
+.B 5linux-zip
+.RI [ options ] " " [ path ...]
+.br
+.B 5linux-zip \-\-batch
+.RB [ \-\-extract ]
+.RB [ \-o
+.IR dir ]
+.IR path ...
+.br
+.B 5linux-zip \-\-check
+.IR path ...
+.br
+.B 5linux-zip
+.BR \-\-encrypt | \-\-decrypt
+.RB [ \-\-expires\-hours
+.IR hours ]
+.RB [ \-o
+.IR dir ]
+.I file
+.SH DESCRIPTION
+.B 5linux-zip
+creates one ZIP archive per selected folder or file, or extracts each ZIP
+archive into its own new folder.
+Originals are kept and existing results are never replaced; a number is
+appended to the new name instead.
+Every archive it creates is read back to verify it.
+.PP
+Before packing it checks the selected files for names that do not work on
+Windows, for links and special files, and for likely private keys,
+sensitive configuration files and credentials in plain text.
+.PP
+It can also encrypt one ZIP into a
+.I .5lz
+copy protected by a passphrase, and decrypt such a copy back to a new ZIP.
+.PP
+Without
+.BR \-\-batch ,
+.BR \-\-check ,
+.B \-\-encrypt
+or
+.BR \-\-decrypt ,
+the GTK 3 window opens, with any given paths added.
+If every given path is a ZIP file, the window starts in extraction mode.
+.PP
+The program makes no network connections.
+.SH OPTIONS
+.TP
+.B \-\-batch
+Work without a window: pack each
+.I path
+into its own ZIP, or extract with
+.BR \-\-extract .
+.TP
+.B \-\-extract
+Extract each ZIP into a separate new folder.
+.TP
+.B \-\-check
+Check the inputs and report what would be done; write nothing.
+.TP
+.BI \-o " dir" "\fR, \fP" \-\-output " dir"
+Output folder (default
+.IR ~/5Linux/Zip ).
+It must not be inside a folder being packed.
+.TP
+.B \-\-exclude\-sensitive
+With
+.B \-\-batch
+packing, leave flagged files out instead of stopping the item.
+.TP
+.B \-\-fast
+Store already compressed media and archives without compressing them again.
+.TP
+.B \-\-hidden
+Include hidden files and folders inside the selected folders.
+.TP
+.B \-\-no\-windows\-check
+Do not check for Windows-incompatible or colliding names.
+.TP
+.B \-\-encrypt
+Encrypt one ZIP (at most 64 MiB) to a new
+.I .5lz
+file. The passphrase (12 to 256 characters) is read twice from the terminal.
+.TP
+.B \-\-decrypt
+Decrypt one
+.I .5lz
+file to a new ZIP. The passphrase is read from the terminal.
+.TP
+.BI \-\-expires\-hours " hours"
+With
+.BR \-\-encrypt ,
+set a first-open deadline of 1 to 168 hours from now.
+See
+.BR "FIRST-OPEN DEADLINE" .
+.TP
+.BR \-\-lang " {auto,en,zh}"
+Interface language for this run.
+.TP
+.B \-\-version
+Print the version and exit.
+.TP
+.BR \-h ", " \-\-help
+Show a summary of options.
+.SH FIRST-OPEN DEADLINE
+A copy encrypted with
+.B \-\-expires\-hours
+can be decrypted without an unlock record only before the deadline,
+judged by the local clock.
+After the first successful decryption the current user's profile keeps an
+unlock record, and later decryptions need only the passphrase.
+.PP
+The deadline is checked offline. Changing the system clock or using a
+modified client bypasses it. It cannot revoke a ZIP that has already been
+restored. It is not a recall or DRM mechanism.
+.SH LIMITATIONS
+Credential checks are heuristics and can miss secrets or flag harmless
+files; images and nested archives are not inspected.
+Extraction supports Store and Deflate entries only and refuses traditional
+password ZIPs, split archives, links, special files and unsafe paths;
+archives are limited to 50,000 entries and 16 GiB.
+There is no passphrase recovery.
+.SH EXIT STATUS
+.TP
+.B 0
+Success.
+.TP
+.B 1
+At least one item failed, or encryption or decryption failed.
+.TP
+.B 2
+Invalid options, or the GTK 3 components needed for the window are missing.
+.SH FILES
+.TP
+.I $XDG_CONFIG_HOME/5Linux/zip-language
+Saved interface language (default
+.IR ~/.config/5Linux/zip-language ).
+.TP
+.I $XDG_STATE_HOME/5Linux/zip/opened/
+First-open unlock records (default
+.IR ~/.local/state/5Linux/zip/opened/ ).
+.SH EXAMPLES
+.nf
+5linux-zip \-\-check ~/Projects/report
+5linux-zip \-\-batch ~/Projects/report ~/Projects/photos \-o ~/out
+5linux-zip \-\-batch \-\-extract a.zip b.zip \-o ~/out
+5linux-zip \-\-encrypt report.zip \-\-expires\-hours 24 \-o ~/out
+5linux-zip \-\-decrypt report.5lz \-o ~/out
+.fi
+.SH SEE ALSO
+.BR zip (1),
+.BR unzip (1)
+.PP
+https://www.5linux.com/zip/
+.SH AUTHOR
+Hongfeng Kang <admin@5linux.com>
+.SH COPYRIGHT
+Copyright (C) 2026 Hongfeng Kang.
+License GPL-3.0-or-later.
