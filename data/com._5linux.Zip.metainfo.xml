@@ -19,10 +19,12 @@
   <launchable type="desktop-id">5linux-zip.desktop</launchable>
   <url type="homepage">https://www.5linux.com/zip/</url>
   <url type="help">https://www.5linux.com/en/install/</url>
-  <url type="bugtracker">https://www.5linux.com/zip/#feedback</url>
+  <url type="bugtracker">https://github.com/kanggpt/5linux-zip/issues</url>
   <provides><binary>5linux-zip</binary></provides>
   <languages><lang percentage="100">en</lang><lang>zh_CN</lang></languages>
-  <!-- Screenshots: none published yet. Add <screenshots> and a vcs-browser URL once public. -->
+  <!-- Screenshots: none published yet. -->
+  <url type="vcs-browser">https://github.com/kanggpt/5linux-zip</url>
+  <url type="vcs-checkout">https://github.com/kanggpt/5linux-zip.git</url>
   <content_rating type="oars-1.1"/>
   <releases>
     <release version="0.7.1" date="2026-12-27">
