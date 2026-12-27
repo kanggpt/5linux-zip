@@ -1,15 +1,14 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Hongfeng Kang
-"""Local tasks shared by the two launchers. No GUI dependency."""
+"""Local tasks shared by the desktop and batch modes. No GUI dependency."""
 import errno
 import os
 from pathlib import Path
 from dataclasses import dataclass
 from threading import Event
 
-VERSION = '0.4.0'
-ZIP_VERSION = '0.6.0'
-MOVIES = ('.mp4', '.mov', '.mkv', '.webm', '.m4v', '.avi')
+VERSION = '0.7.0'
+ZIP_VERSION = VERSION  # kept for existing imports
 CHUNK = 1024 * 1024
 ZH = False
 LANGUAGE = 'auto'
@@ -80,13 +79,10 @@ class Stopped(Exception):
 @dataclass
 class Settings:
     out: Path
-    mb: int = 25
     windows: bool = True
     hidden: bool = False
-    skip_small: bool = True
     check_only: bool = False
     fast: bool = False
-    screen: bool = False
     extract: bool = False
     exclude_sensitive: bool = False
     review: object = None
@@ -146,6 +142,8 @@ def same_file(a, b):
 
 
 def process(kind, src, opts, cancel=None, progress=None):
+    if kind != 'zip':
+        raise ValueError(kind)
     cancel = cancel or Event()
     check(cancel)
     src = Path(os.path.abspath(src))
@@ -153,7 +151,7 @@ def process(kind, src, opts, cancel=None, progress=None):
         raise Problem(tr('请选择实际文件或文件夹，跳过链接和根目录', 'Choose a real file or folder, not a link or filesystem root.'))
     if not src.exists():
         raise Problem(tr('找不到原文件', 'Source not found.'))
-    if kind == 'zip' and src.is_dir() and opts.out.resolve().is_relative_to(src.resolve()):
+    if src.is_dir() and opts.out.resolve().is_relative_to(src.resolve()):
         raise Problem(tr('保存位置不能在所选文件夹内', 'Choose an output folder outside the input folder.'))
     if opts.check_only:
         parent = opts.out
@@ -163,8 +161,6 @@ def process(kind, src, opts, cancel=None, progress=None):
             raise Problem(tr('请更换可写的保存目录', 'Choose a writable output folder.'))
     else:
         opts.out.mkdir(mode=0o700, parents=True, exist_ok=True)
-    if kind not in ('zip', 'video'):
-        raise ValueError(kind)
     previous = None
 
     def report(n, msg):
@@ -173,11 +169,8 @@ def process(kind, src, opts, cancel=None, progress=None):
             previous = n, msg
             progress(n, msg)
 
-    if kind == 'zip':
-        if opts.extract:
-            from unpack import extract
-            return extract(src, opts, cancel, report)
-        from pack import archive
-        return archive(src, opts, cancel, report)
-    from video import video_file
-    return video_file(src, opts, cancel, report)
+    if opts.extract:
+        from unpack import extract
+        return extract(src, opts, cancel, report)
+    from pack import archive
+    return archive(src, opts, cancel, report)
