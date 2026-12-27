@@ -9,7 +9,7 @@
 #   make dist                 source tarball of the v$(VERSION) tag via git archive
 
 NAME        = 5linux-zip
-VERSION     = 0.7.0
+VERSION     = 0.7.1
 PREFIX     ?= /usr
 BINDIR     ?= $(PREFIX)/bin
 DATADIR    ?= $(PREFIX)/share

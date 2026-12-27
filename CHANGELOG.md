@@ -2,6 +2,12 @@
 <!-- Copyright (C) 2026 Hongfeng Kang -->
 # Changelog
 
+## 0.7.1 — 2026-12-27
+
+- Fix license labelling of `data/com._5linux.Zip.metainfo.xml`: its SPDX
+  header now says CC0-1.0, matching `<metadata_license>`. The metadata file
+  itself is CC0-1.0; the program and icon remain GPL-3.0-or-later.
+
 ## 0.7.0 — 2026-12-27
 
 First upstream release as free software.

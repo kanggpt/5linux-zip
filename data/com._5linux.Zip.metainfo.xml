@@ -25,6 +25,10 @@
   <!-- Screenshots: none published yet. Add <screenshots> and a vcs-browser URL once public. -->
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.7.1" date="2026-12-27">
+      <description><p>Fixes the license label of this metadata file, which is CC0-1.0. The program remains GPL-3.0-or-later.</p>
+      <p xml:lang="zh_CN">修正本元数据文件的许可证标注（CC0-1.0）。程序仍为 GPL-3.0-or-later。</p></description>
+    </release>
     <release version="0.7.0" date="2026-12-27">
       <description><p>First release as free software under GPL-3.0-or-later. Adds a build system, manual page, documentation and tests. Fixes an inconsistent internal version number.</p>
       <p xml:lang="zh_CN">首个以 GPL-3.0-or-later 开源的版本。新增构建系统、手册页、文档和测试，修正内部版本号不一致。</p></description>
