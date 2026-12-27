@@ -1,4 +1,4 @@
 #!/bin/sh
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Hongfeng Kang
-exec /usr/bin/python3 -B -E -s /usr/share/5linux-zip/main.py "$@"
+exec @PYTHON@ -B -E -s @PKGDATADIR@/main.py "$@"
