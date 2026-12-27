@@ -1,0 +1,2 @@
+#!/bin/sh
+exec /usr/bin/python3 -B -E -s /usr/share/5linux-zip/main.py "$@"

@@ -1,0 +1,18 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=5Linux Zip
+Name[zh_CN]=5Linux Zip
+GenericName=ZIP archiver and extractor
+GenericName[zh_CN]=批量压缩和解压 ZIP
+Comment=Create, extract and protect ZIPs offline
+Comment[zh_CN]=批量压缩、解压和离线保护 ZIP
+Exec=5linux-zip %F
+TryExec=5linux-zip
+Terminal=false
+Icon=5linux-zip
+Categories=Utility;Archiving;Compression;
+Keywords=zip;batch;folders;pack;extract;unzip;
+Keywords[zh_CN]=批量;打包;解压;文件夹;压缩;
+StartupNotify=true
+MimeType=application/zip;application/x-5linux-zip;

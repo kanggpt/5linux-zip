@@ -1,0 +1,16 @@
+5Linux desktop applications 0.6.0
+5Linux <admin@5linux.com>
+https://www.5linux.com/
+
+These applications are provided for evaluation. No open-source license
+has been selected for the application code or artwork. Contact 5Linux
+for redistribution questions. The CC0-1.0 designation in the AppStream
+files applies only to the catalog metadata.
+
+The system supplies Python and the GUI libraries. Zip uses python3-cryptography, GTK 3 and
+PyGObject. Video uses Qt 5, PySide2 and FFmpeg. These system libraries
+and programs are not bundled. See their respective notices in the
+system's /usr/share/doc directory.
+
+Linux is a registered trademark of Linus Torvalds in the U.S. and other
+countries. 5Linux is an independent project.

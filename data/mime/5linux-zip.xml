@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-5linux-zip">
+    <comment>5Linux encrypted ZIP copy</comment>
+    <comment xml:lang="zh_CN">5Linux 加密 ZIP 副本</comment>
+    <glob pattern="*.5lz"/>
+    <icon name="5linux-zip"/>
+  </mime-type>
+</mime-info>

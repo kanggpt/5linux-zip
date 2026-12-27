@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com._5linux.Zip</id>
+  <name>5Linux Zip</name>
+  <name xml:lang="zh_CN">5Linux Zip</name>
+  <summary>Create and extract ZIP files in batches</summary>
+  <summary xml:lang="zh_CN">批量打包和解压 ZIP，保留原件</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>LicenseRef-proprietary</project_license>
+  <developer id="com._5linux"><name>5Linux</name></developer>
+  <description>
+    <p>Create one ZIP per folder or extract each ZIP to its own new folder. Review possible keys and credentials locally before packing. Check Windows filenames and verify every archive. Protect ZIP copies with a password. Set an optional offline deadline for the first successful decryption.</p>
+    <p xml:lang="zh_CN">批量压缩文件夹，或将每个 ZIP 解压到独立的新文件夹。打包前在本机检查可能含密钥的文件和 Windows 文件名冲突，完成后自动校验。支持密码加密和解密副本。可离线设置首次解密期限。</p>
+    <p>Files are processed on your computer. Switch between English and Simplified Chinese from the main window.</p>
+    <p xml:lang="zh_CN">文件在本机处理。可在主窗口切换英文和简体中文。</p>
+  </description>
+  <launchable type="desktop-id">5linux-zip.desktop</launchable>
+  <url type="homepage">https://www.5linux.com/zip/</url>
+  <url type="help">https://www.5linux.com/en/install/</url>
+  <url type="bugtracker">https://www.5linux.com/zip/#feedback</url>
+  <provides><binary>5linux-zip</binary></provides>
+  <languages><lang percentage="100">en</lang><lang>zh_CN</lang></languages>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.6.0" date="2026-12-27">
+      <description><p>Encrypt and decrypt ZIP copies. Optionally set a first-open deadline, checked offline.</p>
+      <p xml:lang="zh_CN">新增加密、解密和纯离线首次打开保护。</p></description>
+    </release>
+  </releases>
+</component>

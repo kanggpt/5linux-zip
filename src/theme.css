@@ -1,0 +1,37 @@
+window#main { background: #f8f6f8; color: #2b1c2c; }
+#shell label {color: #2b1c2c;}
+#shell .title { font-size: 24px; font-weight: bold; color: #54064e; }
+#shell .tag { background: #ffeadd; color: #953907; padding: 4px 8px; border-radius: 7px; font-size: 12px; }
+#shell .quiet { color: #6a5d70; font-size: 13px; }
+#shell .strong { font-weight: bold; }
+#shell .card { background: white; border: 1px solid #e8dfe7; border-radius: 13px; padding: 14px; }
+#shell .entry { border-top: 1px solid #eee9ed; padding: 10px 3px; }
+#shell button { background-image: none; text-shadow: none; box-shadow: none; border: 1px solid #dfd7df; border-radius: 8px; padding: 6px 11px; color: #311f33; background-color: white; }
+#shell button:hover { background: #fbf3f8; border-color: #8a437e; }
+#shell button:focus { border-color: #a15c92; }
+#shell button:disabled { opacity: 0.54; }
+#shell button.primary { background: #57074e; border-color: #57074e; padding: 10px 21px; }
+#shell button.primary label { color: white; font-weight: bold; }
+#shell button.primary:hover { background: #771767; }
+#shell button.tint { background: #f6ecf4; border-color: #f6ecf4; }
+#shell button.tint label { color: #57074e; }
+#shell button.problem { background: #fceae9; border-color: #fceae9; }
+#shell button.problem label { color: #ab3937; }
+#shell button.ok { background: #e4f7ef; border-color: #e4f7ef; }
+#shell button.ok label { color: #086951; }
+#shell .drop {background: #fffbf8; border: 1px dashed #e1c1ac; border-radius: 10px; font-size: 17px; font-weight: bold; color: #611155; }
+#shell progressbar progress { background: #69095d; border-color: #69095d; }
+#shell combobox button {padding:4px 9px;}
+#shell combobox cellview {color:#51044e;}
+
+#shell button.selected { background: #5b0a50; border-color: #5b0a50; }
+#shell button.selected label { color: white; font-weight: bold; }
+#shell button.selected:hover { background: #731665; }
+
+#review .warning { font-size: 20px; font-weight: bold; color: #a44810; }
+#review .footnote { font-size: 13px; }
+#review button.suggested-action { background-image: none; background-color: #57074e; color: white; border-color: #57074e; }
+#review button.suggested-action:hover { background-color: #771767; }
+#review .file { color: #650a60; background: #faf2fa; border-radius: 8px; padding: 9px; }
+#review .strong { color: #57074e; font-size: 18px; font-weight: bold; }
+#review .footnote { color: #514054; }
