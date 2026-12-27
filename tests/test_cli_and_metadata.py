@@ -12,6 +12,9 @@ from support import ROOT, SRC, TempCase, core
 import main
 
 
+METAINFO = 'data/com._5linux.Zip.metainfo.xml'
+SPDX_EXCEPTIONS = {METAINFO: 'CC0-1.0'}
+
 class CliTests(TempCase):
 
     def test_version(self):
@@ -62,8 +65,19 @@ class MetadataTests(unittest.TestCase):
                              for part in p.relative_to(ROOT).parts)
                  and not p.name.endswith(('.pyc', '.tar.gz', '.sha256'))]
         missing = [str(p.relative_to(ROOT)) for p in files
-                   if 'SPDX-License-Identifier: GPL-3.0-or-later' not in p.read_text(errors='replace')[:400]]
+                   if 'SPDX-License-Identifier: ' + SPDX_EXCEPTIONS.get(
+                       p.relative_to(ROOT).as_posix(), 'GPL-3.0-or-later')
+                   not in p.read_text(errors='replace')[:400]]
         self.assertEqual(missing, [])
+
+    def test_metainfo_licenses_are_consistent(self):
+        # The metadata file itself is CC0-1.0 (AppStream convention); the
+        # program it describes stays GPL-3.0-or-later.
+        path = ROOT / METAINFO
+        tree = ET.parse(path)
+        self.assertEqual(tree.findtext('metadata_license'), 'CC0-1.0')
+        self.assertEqual(tree.findtext('project_license'), 'GPL-3.0-or-later')
+        self.assertIn('SPDX-License-Identifier: CC0-1.0', path.read_text()[:400])
 
     def test_no_network_modules_in_sources(self):
         for path in SRC.glob('*.py'):
