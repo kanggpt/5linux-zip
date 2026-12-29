@@ -22,7 +22,6 @@
   <url type="bugtracker">https://github.com/kanggpt/5linux-zip/issues</url>
   <provides><binary>5linux-zip</binary></provides>
   <languages><lang percentage="100">en</lang><lang>zh_CN</lang></languages>
-  <!-- Screenshots: none published yet. -->
   <url type="vcs-browser">https://github.com/kanggpt/5linux-zip</url>
   <url type="vcs-checkout">https://github.com/kanggpt/5linux-zip.git</url>
   <content_rating type="oars-1.1"/>
@@ -40,4 +39,18 @@
       <p xml:lang="zh_CN">新增加密、解密和纯离线首次打开保护。</p></description>
     </release>
   </releases>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Main window</caption>
+      <image>https://raw.githubusercontent.com/kanggpt/5linux-zip/main/data/screenshots/main-en.png</image>
+    </screenshot>
+    <screenshot>
+      <caption xml:lang="zh_CN">主界面</caption>
+      <image>https://raw.githubusercontent.com/kanggpt/5linux-zip/main/data/screenshots/main-zh.png</image>
+    </screenshot>
+  </screenshots>
+  <categories>
+    <category>Utility</category>
+    <category>Archiving</category>
+  </categories>
 </component>
