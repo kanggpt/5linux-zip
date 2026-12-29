@@ -109,3 +109,8 @@ countries. 5Linux is an independent project.
 
 Homepage: https://www.5linux.com/zip/ · admin@5linux.com ·
 Contributing: [CONTRIBUTING.md](CONTRIBUTING.md)
+
+## More from 5Linux
+
+- [5Linux Store](https://www.5linux.com/store/) — Ubuntu/Debian desktop software store with install checks
+- [Install guides](https://www.5linux.com/apps/firefox/) — how to install popular apps on Ubuntu, Debian, Deepin, UOS and Kylin, with trust levels marked
