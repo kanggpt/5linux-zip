@@ -22,7 +22,7 @@ class CliTests(TempCase):
         with contextlib.redirect_stdout(buf), self.assertRaises(SystemExit) as cm:
             main.main(['--version'])
         self.assertEqual(cm.exception.code, 0)
-        self.assertEqual(buf.getvalue().strip(), '0.7.1')
+        self.assertEqual(buf.getvalue().strip(), '0.7.2')
 
     def test_batch_pack_and_extract(self):
         self.write('cli/a.txt', 'a')
@@ -42,15 +42,15 @@ class CliTests(TempCase):
 class MetadataTests(unittest.TestCase):
 
     def test_single_version_everywhere(self):
-        self.assertEqual(core.VERSION, '0.7.1')
+        self.assertEqual(core.VERSION, '0.7.2')
         self.assertEqual(core.ZIP_VERSION, core.VERSION)
         make = (ROOT / 'Makefile').read_text()
-        self.assertIn('VERSION     = 0.7.1', make)
-        self.assertIn('"5linux-zip 0.7.1"', (ROOT / 'man/5linux-zip.1').read_text())
-        self.assertIn('## 0.7.1', (ROOT / 'CHANGELOG.md').read_text())
+        self.assertIn('VERSION     = 0.7.2', make)
+        self.assertIn('"5linux-zip 0.7.2"', (ROOT / 'man/5linux-zip.1').read_text())
+        self.assertIn('## 0.7.2', (ROOT / 'CHANGELOG.md').read_text())
         tree = ET.parse(ROOT / 'data/com._5linux.Zip.metainfo.xml')
         releases = [r.get('version') for r in tree.getroot().iter('release')]
-        self.assertEqual(releases[0], '0.7.1')
+        self.assertEqual(releases[0], '0.7.2')
         self.assertIn('0.6.0', releases)
         self.assertEqual(tree.getroot().findtext('project_license'), 'GPL-3.0-or-later')
 
@@ -63,7 +63,7 @@ class MetadataTests(unittest.TestCase):
         files = [p for p in ROOT.rglob('*') if p.is_file() and p.name != 'LICENSE'
                  and not any(part.startswith('.') or part in ('__pycache__', 'build')
                              for part in p.relative_to(ROOT).parts)
-                 and not p.name.endswith(('.pyc', '.tar.gz', '.sha256'))]
+                 and not p.name.endswith(('.pyc', '.tar.gz', '.sha256', '.png'))]
         missing = [str(p.relative_to(ROOT)) for p in files
                    if 'SPDX-License-Identifier: ' + SPDX_EXCEPTIONS.get(
                        p.relative_to(ROOT).as_posix(), 'GPL-3.0-or-later')
