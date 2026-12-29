@@ -48,6 +48,18 @@
       <caption xml:lang="zh_CN">主界面</caption>
       <image>https://raw.githubusercontent.com/kanggpt/5linux-zip/main/data/screenshots/main-zh.png</image>
     </screenshot>
+    <screenshot>
+      <caption xml:lang="zh_CN">打包队列</caption>
+      <image>https://raw.githubusercontent.com/kanggpt/5linux-zip/main/data/screenshots/queue.png</image>
+    </screenshot>
+    <screenshot>
+      <caption xml:lang="zh_CN">打包前凭据检查</caption>
+      <image>https://raw.githubusercontent.com/kanggpt/5linux-zip/main/data/screenshots/keycheck.png</image>
+    </screenshot>
+    <screenshot>
+      <caption xml:lang="zh_CN">帮助与关于</caption>
+      <image>https://raw.githubusercontent.com/kanggpt/5linux-zip/main/data/screenshots/about.png</image>
+    </screenshot>
   </screenshots>
   <categories>
     <category>Utility</category>
