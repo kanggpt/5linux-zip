@@ -26,6 +26,10 @@
   <url type="vcs-checkout">https://github.com/kanggpt/5linux-zip.git</url>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.7.2" date="2026-12-29">
+      <description><p>Adds AppStream screenshots and categories. No code or behaviour change.</p>
+      <p xml:lang="zh_CN">新增 AppStream 截图和分类。无代码或行为变化。</p></description>
+    </release>
     <release version="0.7.1" date="2026-12-27">
       <description><p>Fixes the license label of this metadata file, which is CC0-1.0. The program remains GPL-3.0-or-later.</p>
       <p xml:lang="zh_CN">修正本元数据文件的许可证标注（CC0-1.0）。程序仍为 GPL-3.0-or-later。</p></description>
