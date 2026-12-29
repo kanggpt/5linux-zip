@@ -2,6 +2,13 @@
 <!-- Copyright (C) 2026 Hongfeng Kang -->
 # Changelog
 
+## 0.7.2 — 2026-12-29
+
+- AppStream metadata: add screenshots (main window en/zh, queue,
+  pre-pack credential check, help/about) and categories.
+- README: link 5Linux Store and the install guides.
+- No code or behaviour change; .5lz format unchanged.
+
 ## 0.7.1 — 2026-12-27
 
 - Fix license labelling of `data/com._5linux.Zip.metainfo.xml`: its SPDX
