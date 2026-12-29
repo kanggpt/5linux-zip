@@ -7,7 +7,7 @@ from pathlib import Path
 from dataclasses import dataclass
 from threading import Event
 
-VERSION = '0.7.1'
+VERSION = '0.7.2'
 ZIP_VERSION = VERSION  # kept for existing imports
 CHUNK = 1024 * 1024
 ZH = False
